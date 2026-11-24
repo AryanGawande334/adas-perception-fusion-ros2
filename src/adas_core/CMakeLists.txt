@@ -9,6 +9,7 @@ endif()
 find_package(ament_cmake REQUIRED)
 find_package(rclcpp REQUIRED)
 find_package(std_msgs REQUIRED)
+find_package(adas_msgs REQUIRED)
 
 add_executable(speed_publisher src/speed_publisher.cpp)
 ament_target_dependencies(speed_publisher rclcpp std_msgs)
@@ -16,9 +17,13 @@ ament_target_dependencies(speed_publisher rclcpp std_msgs)
 add_executable(speed_monitor src/speed_monitor.cpp)
 ament_target_dependencies(speed_monitor rclcpp std_msgs)
 
+add_executable(track_publisher src/track_publisher.cpp)
+ament_target_dependencies(track_publisher rclcpp adas_msgs)
+
 install(TARGETS
   speed_publisher
   speed_monitor
+  track_publisher
   DESTINATION lib/${PROJECT_NAME}
 )
 

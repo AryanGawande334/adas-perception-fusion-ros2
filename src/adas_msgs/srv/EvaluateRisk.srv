@@ -1,0 +1,5 @@
+ObjectTrack track
+float32 ttc_threshold_sec
+---
+bool is_critical
+string reason
