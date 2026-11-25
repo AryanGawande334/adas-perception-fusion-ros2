@@ -23,11 +23,19 @@ ament_target_dependencies(track_publisher rclcpp adas_msgs)
 add_executable(risk_evaluator src/risk_evaluator.cpp)
 ament_target_dependencies(risk_evaluator rclcpp adas_msgs)
 
+add_executable(qos_sensor_pub src/qos_sensor_pub.cpp)
+ament_target_dependencies(qos_sensor_pub rclcpp adas_msgs)
+
+add_executable(qos_sensor_sub src/qos_sensor_sub.cpp)
+ament_target_dependencies(qos_sensor_sub rclcpp adas_msgs)
+
 install(TARGETS
   speed_publisher
   speed_monitor
   track_publisher
   risk_evaluator
+  qos_sensor_pub
+  qos_sensor_sub
   DESTINATION lib/${PROJECT_NAME}
 )
 
