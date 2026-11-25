@@ -20,10 +20,14 @@ ament_target_dependencies(speed_monitor rclcpp std_msgs)
 add_executable(track_publisher src/track_publisher.cpp)
 ament_target_dependencies(track_publisher rclcpp adas_msgs)
 
+add_executable(risk_evaluator src/risk_evaluator.cpp)
+ament_target_dependencies(risk_evaluator rclcpp adas_msgs)
+
 install(TARGETS
   speed_publisher
   speed_monitor
   track_publisher
+  risk_evaluator
   DESTINATION lib/${PROJECT_NAME}
 )
 
