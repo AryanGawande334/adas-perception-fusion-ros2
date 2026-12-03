@@ -5,3 +5,5 @@ log/
 EOK
 bags/
 *.mcap
+data/
+*.mp4
