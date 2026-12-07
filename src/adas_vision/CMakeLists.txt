@@ -13,6 +13,9 @@ find_package(sensor_msgs REQUIRED)
 find_package(cv_bridge REQUIRED)
 find_package(image_transport REQUIRED)
 find_package(OpenCV REQUIRED)
+find_package(PkgConfig REQUIRED)
+
+pkg_check_modules(GST REQUIRED gstreamer-1.0 gstreamer-app-1.0)
 
 add_executable(synthetic_road_pub src/synthetic_road_pub.cpp)
 ament_target_dependencies(synthetic_road_pub
@@ -24,9 +27,16 @@ ament_target_dependencies(canny_edge_node
   rclcpp sensor_msgs cv_bridge image_transport)
 target_link_libraries(canny_edge_node ${OpenCV_LIBS})
 
+add_executable(gst_camera_node src/gst_camera_node.cpp)
+target_include_directories(gst_camera_node SYSTEM PRIVATE ${GST_INCLUDE_DIRS})
+ament_target_dependencies(gst_camera_node
+  rclcpp std_msgs sensor_msgs cv_bridge image_transport)
+target_link_libraries(gst_camera_node ${OpenCV_LIBS} ${GST_LIBRARIES})
+
 install(TARGETS
   synthetic_road_pub
   canny_edge_node
+  gst_camera_node
   DESTINATION lib/${PROJECT_NAME}
 )
 
@@ -34,6 +44,7 @@ install(DIRECTORY
   launch
   DESTINATION share/${PROJECT_NAME}
 )
+
 
 if(BUILD_TESTING)
   find_package(ament_lint_auto REQUIRED)
